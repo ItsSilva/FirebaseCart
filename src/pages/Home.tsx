@@ -52,13 +52,16 @@ export const Home = () => {
     };
 
     getProducts();
-  }, []);
+  }, [dispatch]);
 
   const handleAddProduct = async (product: Product) => {
-    //Guardar a nivel del redux
-    dispatch(setCart(product));
+    const docId = uuidv4();
+    
+    //Guardar a nivel del redux (con el docId para poder eliminarlo después)
+    dispatch(setCart({ ...product, docId }));
+    
     //Guardar a nivel de la database
-    await setDoc(doc(db, "users", userID, "cart", uuidv4()), product);
+    await setDoc(doc(db, "users", userID, "cart", docId), product);
   };
 
   return (
@@ -69,7 +72,7 @@ export const Home = () => {
       {productsSlice.map((product) => (
         <div key={product.id}>
           <h3>{product.name}</h3>
-          <h3>{product.price}</h3>
+          <h3>${product.price}</h3>
           <button onClick={() => handleAddProduct(product)}>
             Agregar al carrito
           </button>

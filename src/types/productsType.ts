@@ -4,7 +4,11 @@ export interface Product {
   price: number;
 }
 
+export interface CartProduct extends Product {
+  docId: string; // ID del documento en Firebase
+}
+
 export interface InitialState {
   products: Product[];
-  cart: Product[];
+  cart: CartProduct[];
 }
